@@ -72,6 +72,18 @@ function renderSnap(){
  document.getElementById('barFill').style.width=pct+'%';
 }
 renderSnap();
+var wakeLock=null;
+function keepAwake(){
+ if(navigator.wakeLock){navigator.wakeLock.request('screen').then(function(w){wakeLock=w;}).catch(function(){});}
+}
+document.addEventListener('click',keepAwake);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){keepAwake();}});
+keepAwake();
+setInterval(function(){
+ var y=window.scrollY;
+ window.scrollTo(0,y+1);window.scrollTo(0,y);
+},240000);
+
 function renderCal(){
  var now=istNow(),html='';
  for(var m=0;m<2;m++){
